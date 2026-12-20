@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvel film index</title>
+<meta name="claude:search" content="An unofficial fan index of every Marvel Cinematic Universe film released so far, grouped by saga and phase, each shown with its film poster. It opens with an animated intro where the posters fly in and assemble into one wall, then a featured carousel that opens on the latest release and rotates through the films. Filter by phase, search, switch between release and story order, tick off films you've watched, open any film in a detail view, or let it pick one for you. Bold red, teal and yellow comic-panel look; like a movie watch-order guide or checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121418);--ink:light-dark(#16171a,#f1f1ee);--mute:light-dark(#5b5e66,#a8abb3);
+--red:#e8412c;--teal:#0f7c86;--yel:#ffd23f;--card:light-dark(#f6f5f2,#1b1e23);
+--p1:#e8412c;--p2:#e07a16;--p3:#c49400;--p4:#1f9e6e;--p5:#0f7c86;--p6:#4b5fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+header{background:var(--red);color:#fff;background-image:radial-gradient(rgba(0,0,0,.13) 1.4px,transparent 1.5px);background-size:9px 9px}
+.tag{display:inline-block;background:var(--yel);color:#16171a;font-weight:700;padding:4px 10px;border-radius:3px;font-size:14px;transform:rotate(-2deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+header h1{font-size:clamp(40px,7vw,76px);margin:14px 0 10px}
+header p{max-width:62ch;margin:0;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px}
+.stats b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.5vw,48px);display:block;line-height:1}
+.stats span{font-size:14px}
+.car{background:#16171a;border:4px solid #16171a;border-radius:10px;box-shadow:8px 8px 0 rgba(0,0,0,.28);overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;cursor:pointer}
+.slide .cv{aspect-ratio:16/10}
+.slide .cv svg{inset:6% 40% 14% 4%;width:56%;height:80%}
+.slide .cv b{display:none}
+.sl{position:absolute;right:0;top:0;bottom:0;width:48%;padding:14px 14px 12px 0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.sl .tag{align-self:flex-start;text-shadow:none;transform:rotate(-2deg)}
+.sl strong{font:400 clamp(22px,3vw,32px)/1.05 Anton,Impact,sans-serif}
+.sl small{font-size:14px}
+.cctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;color:#e9e9e6;font-size:14px}
+.cctl button{background:#16171a;color:#fff;border-color:#fff}
+.cctl button[aria-pressed=true]{background:var(--yel);color:#16171a;border-color:var(--yel)}
+#cnum{margin-left:auto}
+.ctime{height:4px;background:#2a2d33}.ctime i{display:block;height:100%;width:0;background:var(--yel)}
+.ctime i.run{animation:fill 6s linear forwards}
+@keyframes fill{to{width:100%}}
+.strip{margin-top:28px;background:#16171a;border:3px solid #16171a;border-radius:6px;padding:16px 14px 10px;box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.years{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px;align-items:end;height:130px}
+.yr{display:flex;flex-direction:column-reverse;gap:3px;height:100%}
+.yr i{display:block;height:18px;border-radius:2px;cursor:pointer}
+.yr i.w{box-shadow:inset 0 0 0 3px #fff}
+.yr i:hover,.yr i:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.ylab{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px;color:#c9cbd1;font-size:13px;text-align:center;margin-top:6px}
+.ylab span:nth-child(even){visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:#e9e9e6;font-size:14px;margin-top:10px}
+.legend s{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* cover art */
+.cv{display:block;position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.cv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.3px,transparent 1.4px);background-size:8px 8px}
+.cv svg{position:absolute;inset:8% 10% 22%;width:80%;height:70%;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
+.cv b{position:absolute;left:10px;bottom:6px;font:400 clamp(22px,3vw,34px)/1 Anton,Impact,sans-serif;color:#fff}
+.cv em{position:absolute;right:10px;bottom:10px;font-style:normal;font-size:13px;font-weight:700;background:rgba(0,0,0,.35);padding:1px 7px;border-radius:3px}
+.cv.ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv.ps::before{display:none}
+.f .cv.ps{aspect-ratio:2/3;border-bottom:6px solid var(--c)}
+.slide .cv.ps::before{display:block}
+.slide .cv.ps img{inset:6% auto 6% 5%;width:auto;height:88%;aspect-ratio:2/3;border:3px solid #16171a;border-radius:4px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.dg .cv.ps{aspect-ratio:2/3;min-height:0;align-self:start}
+@media(max-width:760px){.dg .cv.ps{aspect-ratio:auto;height:min(44vh,300px)}.dg .cv.ps img{object-fit:contain;padding:12px 0}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:#0d0e11;display:grid;place-items:center;overflow:hidden;color:#fff;
+ background-image:radial-gradient(circle at 50% 50%,#2a1410 0,#0d0e11 70%);transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#intro.out{transform:translateY(-100%)}
+#intro[hidden]{display:none}
+.ig{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;width:min(94vw,1100px);transition:opacity .4s}
+.ig img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;background:#222;opacity:0;
+ transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.5);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#intro.go .ig img{opacity:1;transform:none;transition-delay:var(--d)}
+#intro.title .ig{opacity:.28}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#intro.title .fl{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.ihead{position:absolute;text-align:center;pointer-events:none}
+.it{font-size:clamp(64px,15vw,190px);text-shadow:6px 6px 0 var(--red),12px 12px 0 rgba(0,0,0,.5);opacity:0;transform:scale(2.6)}
+.isub{margin:6px 0 0;font-weight:700;font-size:clamp(16px,2vw,22px);opacity:0}
+#intro.title .it{opacity:1;transform:rotate(-3deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+#intro.title .isub{opacity:1;transition:opacity .4s .35s}
+.il{position:absolute;bottom:22px;left:0;right:0;text-align:center;margin:0;font-size:14px;color:#c9cbd1}
+#iskip{position:absolute;top:16px;right:16px;background:transparent;color:#fff;border-color:#fff}
+@media(max-width:600px){.ig{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}}
+/* controls */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink);padding-block:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ctl input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.go{background:var(--yel);color:#16171a;border-color:#16171a}
+button:focus-visible,input:focus-visible,.f:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;color:var(--mute)}
+.prog .tr{flex:1;height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;max-width:420px}
+.prog .tr i{display:block;height:100%;background:var(--red);width:0}
+/* list */
+.saga{margin-top:36px}
+.saga>h2{font-size:clamp(32px,4.5vw,48px);border-top:6px solid var(--ink);padding-top:12px}
+.saga>p{color:var(--mute);margin:6px 0 0}
+.phase{margin-top:26px}
+.phase h3{font-size:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phase h3 s{display:inline-block;width:18px;height:18px;border-radius:3px}
+.phase h3 small{font-family:"Work Sans",sans-serif;font-size:15px;color:var(--mute);font-weight:600}
+ol{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+@media(max-width:600px){ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f .s{display:none}}
+.f{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;position:relative}
+.f .cv{aspect-ratio:4/3}
+.f .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.t{font-weight:700;font-size:17px;line-height:1.3}
+.d{font-size:14px;color:var(--mute)}
+.d em{font-style:normal;font-weight:600;color:var(--ink)}
+.s{font-size:15px}
+.wb{margin-top:auto;align-self:flex-start;font-size:14px;min-height:40px;padding:4px 12px}
+.f.seen .cv{filter:saturate(.35)}
+.f.seen::after{content:"Watched";position:absolute;top:10px;left:-30px;transform:rotate(-35deg);background:var(--yel);color:#16171a;font-weight:700;font-size:13px;padding:2px 34px}
+.f.hit{box-shadow:0 0 0 4px var(--yel)}
+.empty{padding:30px 0;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.f{transition:transform .15s,box-shadow .15s}.f:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 8px 0 var(--c)}
+}
+/* dialog */
+dialog{border:4px solid #16171a;border-radius:10px;padding:0;width:min(760px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,14,.7)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.dg .cv{min-height:300px}
+.dg .cv b{font-size:44px}
+.dx{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.dx h2{font-size:clamp(28px,4vw,40px)}
+.dx dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+.dx dt{color:var(--mute)}.dx dd{margin:0;font-weight:600}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.x{position:absolute;top:8px;right:8px;min-height:40px;background:var(--bg);z-index:2}
+.up{background:var(--teal);color:#fff;margin-top:48px}
+.up h2{font-size:clamp(30px,4vw,44px)}
+.up .f{background:rgba(255,255,255,.12);color:#fff;cursor:default}
+.up .d,.up .d em{color:#eef}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:75ch;margin:0 0 8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.dg{grid-template-columns:1fr}.dg .cv{min-height:200px}}
+@media(max-width:900px){.bar{position:static}}
+@media(max-width:600px){.years{height:100px}.yr i{height:13px}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Intro animation">
+ <div class="ig" id="ig"></div>
+ <div class="fl"></div>
+ <div class="ihead"><h2 class="it">Assemble</h2><p class="isub">39 films · 2008–2026</p></div>
+ <p class="il" id="il">Gathering heroes…</p>
+ <button id="iskip">Skip intro</button>
+</div>
+<header class="band">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="tag">Unofficial fan index</span>
+    <h1>Every Marvel film, in order</h1>
+    <p>All the Marvel Cinematic Universe films released in cinemas so far, from 2008 to December 2026, grouped by saga and phase. Tap any film to open it, tick off what you've seen, or let the page pick your next watch.</p>
+    <div class="stats" id="stats"></div>
+   </div>
+   <div class="car" aria-roledescription="carousel" aria-label="Featured films, newest first">
+    <div class="track" id="feat" tabindex="0"></div>
+    <div class="cctl">
+     <button id="cp" aria-label="Previous featured film">← Prev</button>
+     <button id="cpa" aria-pressed="false">Pause</button>
+     <button id="cn" aria-label="Next featured film">Next →</button>
+     <span id="cnum" aria-live="polite"></span>
+    </div>
+    <div class="ctime"><i id="ctb"></i></div>
+   </div>
+  </div>
+  <div class="strip" aria-label="Films released per year, coloured by phase">
+   <div class="years" id="years"></div>
+   <div class="ylab" id="ylab"></div>
+   <div class="legend" id="legend"></div>
+  </div>
+ </div>
+</header>
+
+<div class="bar band">
+ <div class="wrap">
+  <div class="ctl">
+   <input id="q" type="search" placeholder="Search titles or descriptions" aria-label="Search films">
+   <div class="seg" role="group" aria-label="Order">
+    <button id="o-rel" aria-pressed="true">Release order</button>
+    <button id="o-story" aria-pressed="false">Story order</button>
+   </div>
+   <button id="pick" class="go">Pick one for me</button>
+  </div>
+  <div class="ctl" style="margin-top:10px">
+   <div class="chips" id="chips" role="group" aria-label="Filter by phase"></div>
+   <button id="unw" aria-pressed="false">Not watched yet</button>
+  </div>
+  <div class="prog"><span id="pt"></span><span class="tr"><i id="pb"></i></span></div>
+ </div>
+</div>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap" id="list"></div>
+</main>
+
+<section class="band up">
+ <div class="wrap">
+  <span class="tag">Upcoming · not released yet</span>
+  <h2 style="margin-top:12px">Next on the slate</h2>
+  <p style="margin:6px 0 0">Announced and dated, but not out yet. Dates can still move.</p>
+  <ol id="upcoming"></ol>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Film posters are © Marvel Studios / Disney and are shown here in small size only to identify each film; copies via Wikipedia. The Upcoming card uses an illustration drawn for this page. Dates are US cinema release dates. Story order is an approximate in-universe timeline; The Fantastic Four: First Steps takes place in a separate universe, so it is shown where its story joins the main one. Your watched list is saved only in this browser.</p>
+  <p><button id="replay">Replay the intro</button></p>
+  <p>This is an unofficial fan page, not made by or connected to Marvel or Disney. Film titles and release dates are listed as facts; all descriptions are written for this page. List checked against news reports on 20 December 2026.</p>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div id="dbody"></div></dialog>
+
+<script>
+{
+const PH={1:"Phase One",2:"Phase Two",3:"Phase Three",4:"Phase Four",5:"Phase Five",6:"Phase Six"};
+const SAGA={Infinity:{name:"The Infinity Saga",note:"Phases One to Three: the heroes assemble and face Thanos and the Infinity Stones.",ph:[1,2,3]},
+ Multiverse:{name:"The Multiverse Saga",note:"Phases Four to Six: the aftermath of the Snap, cracks between realities, and new teams.",ph:[4,5,6]}};
+// original drawn motifs, viewBox 0 0 100 100
+const W="#fff",Y="#ffd23f",K="#16171a";
+const M={
+reactor:`<circle cx="50" cy="50" r="34" fill="none" stroke="${W}" stroke-width="7"/><circle cx="50" cy="50" r="22" fill="none" stroke="${Y}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="50" cy="50" r="12" fill="${Y}"/><circle cx="46" cy="46" r="4" fill="${W}"/>`,
+fist:`<rect x="24" y="22" width="13" height="30" rx="6" fill="${W}"/><rect x="38" y="18" width="13" height="34" rx="6" fill="${W}"/><rect x="52" y="20" width="13" height="32" rx="6" fill="${W}"/><rect x="66" y="26" width="12" height="26" rx="6" fill="${W}"/><path d="M24 46h54v18q0 18-20 22H42q-18-4-18-22z" fill="${W}"/><path d="M30 60q10-6 18 0" stroke="${Y}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 30l8 4M10 52h9M84 30l8-4M82 52h10" stroke="${Y}" stroke-width="4" stroke-linecap="round"/>`,
+hammer:`<rect x="22" y="16" width="56" height="28" rx="5" fill="${W}"/><rect x="22" y="38" width="56" height="6" fill="#cfd2d8"/><rect x="45" y="44" width="10" height="44" rx="3" fill="${Y}"/><path d="M50 84l-6 10h12z" fill="${W}"/><path d="M84 6l-10 18h8l-8 16" stroke="${Y}" stroke-width="4" fill="none" stroke-linejoin="round"/>`,
+star:`<circle cx="50" cy="50" r="38" fill="${W}"/><circle cx="50" cy="50" r="30" fill="none" stroke="${Y}" stroke-width="4"/><path d="M50 26l6.5 15.5 16.8 1.3-12.8 10.9 4 16.3L50 61.2 35.5 70l4-16.3-12.8-10.9 16.8-1.3z" fill="${K}"/>`,
+city:`<path d="M6 92V60h12V44h10v48M28 92V30h14v62M42 92V52h10v40M52 92V22h16v70M68 92V48h12v44M80 92V38h14v54" fill="${W}"/><path d="M50 6l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="${Y}"/><path d="M20 14l30 24M86 10L60 34" stroke="${Y}" stroke-width="3" stroke-dasharray="4 4"/>`,
+planet:`<circle cx="50" cy="50" r="26" fill="${W}"/><path d="M28 44q22 8 44-2" stroke="#cfd2d8" stroke-width="5" fill="none"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="${Y}" stroke-width="5" transform="rotate(-14 50 52)"/><circle cx="82" cy="18" r="5" fill="${Y}"/><circle cx="16" cy="84" r="3" fill="${W}"/>`,
+target:`<circle cx="50" cy="50" r="36" fill="none" stroke="${W}" stroke-width="5"/><circle cx="50" cy="50" r="20" fill="none" stroke="${W}" stroke-width="4"/><circle cx="50" cy="50" r="6" fill="${Y}"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24" stroke="${Y}" stroke-width="5"/>`,
+rocket:`<path d="M50 8q20 18 16 52H34Q30 26 50 8z" fill="${W}"/><circle cx="50" cy="34" r="7" fill="${Y}" stroke="${K}" stroke-width="3"/><path d="M34 48l-12 18h14M66 48l12 18H64" fill="${W}"/><path d="M40 62q10 34 10 34t10-34z" fill="${Y}"/><circle cx="16" cy="20" r="2.5" fill="${W}"/><circle cx="86" cy="30" r="3" fill="${W}"/><circle cx="80" cy="82" r="2" fill="${W}"/>`,
+robot:`<rect x="20" y="18" width="60" height="56" rx="14" fill="${W}"/><path d="M30 40h14l-3 8H32zM70 40H56l3 8h9z" fill="${Y}"/><path d="M34 62h32" stroke="${K}" stroke-width="4" stroke-dasharray="4 3"/><path d="M50 18V6" stroke="${W}" stroke-width="4"/><circle cx="50" cy="6" r="4" fill="${Y}"/><path d="M36 74l-4 18M64 74l4 18" stroke="${W}" stroke-width="6"/>`,
+ant:`<ellipse cx="30" cy="54" rx="13" ry="11" fill="${W}"/><ellipse cx="52" cy="54" rx="10" ry="8" fill="${W}"/><ellipse cx="75" cy="52" rx="14" ry="12" fill="${W}"/><path d="M26 44q-8-22-18-24M32 44q2-22 12-28M46 60l-8 24M54 60v26M60 58l12 24M70 62l-2 24" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="25" cy="52" r="3.5" fill="${Y}"/>`,
+split:`<path d="M50 6L14 22v28q0 30 36 44z" fill="${W}"/><path d="M50 6l36 16v28q0 30-36 44z" fill="${Y}"/><path d="M52 4l-8 30 10 6-10 22 8 34" stroke="${K}" stroke-width="5" fill="none"/>`,
+portal:`<circle cx="50" cy="50" r="38" fill="none" stroke="${Y}" stroke-width="5" stroke-dasharray="3 5"/><circle cx="50" cy="50" r="28" fill="none" stroke="${W}" stroke-width="4"/><path d="M50 22l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="none" stroke="${Y}" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="${W}"/>`,
+web:`<g fill="none" stroke="${W}" stroke-width="2.5"><path d="M50 50L50 4M50 50L90 22M50 50L92 66M50 50L60 96M50 50L16 90M50 50L6 44M50 50L22 8"/><path d="M50 18l24 15 16 22-8 20-21 8-27-3-14-20 8-25z"/><path d="M50 32l13 9 9 12-4 11-12 4-15-2-8-11 4-14z"/></g><circle cx="74" cy="76" r="7" fill="${Y}"/><path d="M74 69V50" stroke="${Y}" stroke-width="2"/>`,
+bolt:`<path d="M58 4L24 56h22l-10 40 40-56H52z" fill="${Y}" stroke="${W}" stroke-width="4" stroke-linejoin="round"/><path d="M10 20l10 6M88 70l-10-4M14 78l10-6" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`,
+eyes:`<path d="M8 52q18-24 38-6-20 14-38 6zM92 52q-18-24-38-6 20 14 38 6z" fill="${Y}"/><path d="M27 40v14M73 40v14" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M20 26l14 6M80 26l-14 6" stroke="${W}" stroke-width="4" stroke-linecap="round"/><path d="M38 76q12 8 24 0" stroke="${W}" stroke-width="4" fill="none"/>`,
+gauntlet:`<rect x="26" y="44" width="48" height="46" rx="8" fill="${Y}"/><rect x="26" y="12" width="11" height="38" rx="5" fill="${Y}"/><rect x="38" y="6" width="11" height="42" rx="5" fill="${Y}"/><rect x="50" y="8" width="11" height="40" rx="5" fill="${Y}"/><rect x="62" y="16" width="11" height="34" rx="5" fill="${Y}"/><path d="M26 60L10 44" stroke="${Y}" stroke-width="11" stroke-linecap="round"/><g stroke="${K}" stroke-width="1.5"><circle cx="50" cy="66" r="7" fill="#f2c94c"/><circle cx="31" cy="34" r="4" fill="#4fa3ff"/><circle cx="43" cy="28" r="4" fill="#e8412c"/><circle cx="55" cy="30" r="4" fill="#b16cf0"/><circle cx="67" cy="34" r="4" fill="#3cc47c"/><circle cx="14" cy="47" r="4" fill="#ff8a2b"/></g>`,
+atom:`<g fill="none" stroke="${W}" stroke-width="4"><ellipse cx="50" cy="50" rx="42" ry="14"/><ellipse cx="50" cy="50" rx="42" ry="14" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="14" transform="rotate(-60 50 50)"/></g><circle cx="50" cy="50" r="9" fill="${Y}"/><circle cx="92" cy="50" r="4" fill="${Y}"/>`,
+comet:`<path d="M50 10l9 27 29 1-23 17 8 28-23-17-23 17 8-28-23-17 29-1z" fill="${Y}" stroke="${W}" stroke-width="4" stroke-linejoin="round"/><path d="M4 86l20-18M14 96l18-16M2 72l14-12" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`,
+glass:`<path d="M26 8h48M26 92h48" stroke="${W}" stroke-width="7" stroke-linecap="round"/><path d="M30 10q0 26 20 40-20 14-20 40h40q0-26-20-40 20-14 20-40z" fill="none" stroke="${W}" stroke-width="5"/><path d="M36 86q4-18 14-22 10 4 14 22z" fill="${Y}"/><path d="M50 50v12" stroke="${Y}" stroke-width="3" stroke-dasharray="2 3"/>`,
+rings:`<g fill="none" stroke-width="6"><circle cx="50" cy="34" r="20" stroke="${Y}"/><circle cx="36" cy="60" r="20" stroke="${W}"/><circle cx="64" cy="60" r="20" stroke="${Y}"/></g><path d="M10 92q40-16 80 0" stroke="${W}" stroke-width="3" fill="none"/>`,
+sun:`<circle cx="50" cy="50" r="20" fill="${Y}"/><g stroke="${W}" stroke-width="5" stroke-linecap="round"><path d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M83 17L73 27M27 73L17 83"/></g><circle cx="50" cy="50" r="10" fill="none" stroke="${K}" stroke-width="3"/>`,
+mirrors:`<g fill="none" stroke-width="5"><rect x="10" y="14" width="40" height="54" rx="6" stroke="${W}" transform="rotate(-8 30 41)"/><rect x="30" y="24" width="40" height="54" rx="6" stroke="${Y}"/><rect x="50" y="34" width="40" height="54" rx="6" stroke="${W}" transform="rotate(8 70 61)"/></g><circle cx="50" cy="51" r="6" fill="${Y}"/>`,
+eye:`<path d="M6 50q44-44 88 0-44 44-88 0z" fill="${W}"/><circle cx="50" cy="50" r="16" fill="${Y}"/><circle cx="50" cy="50" r="7" fill="${K}"/><path d="M50 4v12M50 84v12M18 18l6 8M82 18l-6 8" stroke="${Y}" stroke-width="4" stroke-linecap="round"/>`,
+wave:`<path d="M50 8v70M38 20l12-12 12 12M36 22v18q14 6 28 0V22" stroke="${Y}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M4 70q12-10 24 0t24 0 24 0 24 0M4 86q12-10 24 0t24 0 24 0 24 0" stroke="${W}" stroke-width="5" fill="none"/>`,
+blades:`<g fill="${W}"><path d="M28 92L20 10l8 6 8 76z"/><path d="M50 92L46 4l8 6 2 82z"/><path d="M72 92l4-82 8 6-6 76z"/></g><rect x="14" y="80" width="72" height="14" rx="4" fill="${Y}"/>`,
+wings:`<path d="M48 50Q30 20 4 22q14 8 18 16-10 0-16 6 16 2 22 10-6 4-10 10 20-2 30-14z" fill="${W}"/><path d="M52 50Q70 20 96 22q-14 8-18 16 10 0 16 6-16 2-22 10 6 4 10 10-20-2-30-14z" fill="${W}"/><path d="M50 34l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${Y}"/>`,
+asterisk:`<g stroke="${W}" stroke-width="12" stroke-linecap="round"><path d="M50 12v76M17 31l66 38M17 69l66-38"/></g><g stroke="${Y}" stroke-width="5" stroke-linecap="round"><path d="M50 12v76M17 31l66 38M17 69l66-38"/></g>`,
+four:`<g fill="none" stroke-width="6"><circle cx="34" cy="34" r="18" stroke="${W}"/><circle cx="66" cy="34" r="18" stroke="${Y}"/><circle cx="34" cy="66" r="18" stroke="${Y}"/><circle cx="66" cy="66" r="18" stroke="${W}"/></g><circle cx="50" cy="50" r="7" fill="${W}"/>`,
+mask:`<path d="M20 12h60q8 0 8 10v34q0 30-38 38Q12 86 12 56V22q0-10 8-10z" fill="#cfd2d8"/><path d="M22 40h22l-2 7H24zM78 40H56l2 7h18z" fill="${K}"/><path d="M50 26v58M36 64h28M40 74h20" stroke="#8d9199" stroke-width="3"/><path d="M8 8q42-16 84 0" stroke="${Y}" stroke-width="5" fill="none"/>`,
+crown:`<path d="M14 74l-4-46 20 18 20-30 20 30 20-18-4 46z" fill="${Y}"/><rect x="14" y="76" width="72" height="12" rx="3" fill="${W}"/><circle cx="50" cy="46" r="5" fill="${K}"/>`
+};
+// [title, date, phase, story order, motif, description]
+const F=[
+["Iron Man","2008-05-02",1,3,"reactor","A weapons-maker escapes captivity by building an armoured suit and decides to use it for good."],
+["The Incredible Hulk","2008-06-13",1,5,"fist","A scientist on the run tries to cure the rage-fuelled monster inside him while the army hunts him down."],
+["Iron Man 2","2010-05-07",1,4,"reactor","Tony Stark's health is failing while a rival engineer with a grudge builds his own deadly tech."],
+["Thor","2011-05-06",1,6,"hammer","An arrogant god of thunder is stripped of his powers and dropped on Earth to learn humility."],
+["Captain America: The First Avenger","2011-07-22",1,1,"star","A frail volunteer becomes a super-soldier in the Second World War and takes on a rogue Nazi science division."],
+["The Avengers","2012-05-04",1,7,"city","Six very different heroes learn to fight as one when Loki leads an alien army against New York."],
+["Iron Man 3","2013-05-03",2,8,"reactor","Shaken after New York, Tony loses his home and suits and must outwit a terrorist mastermind."],
+["Thor: The Dark World","2013-11-08",2,9,"planet","Thor teams up with his untrustworthy brother to stop ancient dark elves from snuffing out the universe."],
+["Captain America: The Winter Soldier","2014-04-04",2,10,"target","Steve Rogers uncovers a conspiracy inside S.H.I.E.L.D. and faces a deadly assassin with a familiar face."],
+["Guardians of the Galaxy","2014-08-01",2,11,"rocket","A misfit band of space outlaws stumbles into protecting a powerful orb from a fanatical warlord."],
+["Avengers: Age of Ultron","2015-05-01",2,13,"robot","Tony's peacekeeping AI decides humanity is the problem, and the Avengers must clean up the mess."],
+["Ant-Man","2015-07-17",2,14,"ant","A reformed burglar is recruited to wear a shrinking suit and pull off a high-stakes heist."],
+["Captain America: Civil War","2016-05-06",3,15,"split","A government rulebook for heroes splits the Avengers into two camps led by Cap and Iron Man."],
+["Doctor Strange","2016-11-04",3,19,"portal","A brilliant surgeon whose hands are ruined turns to mystic arts and discovers other dimensions."],
+["Guardians of the Galaxy Vol. 2","2017-05-05",3,12,"planet","Peter Quill finally meets his father, a cosmic being whose plans are not what they seem."],
+["Spider-Man: Homecoming","2017-07-07",3,18,"web","A teenage Peter Parker juggles school and hero work while trying to prove himself to Tony Stark."],
+["Thor: Ragnarok","2017-11-03",3,20,"bolt","Stranded on a junk planet, Thor must escape gladiator fights and stop his sister from conquering Asgard."],
+["Black Panther","2018-02-16",3,17,"eyes","T'Challa takes the throne of hidden Wakanda and faces a challenger with a claim to the crown."],
+["Avengers: Infinity War","2018-04-27",3,22,"gauntlet","Thanos sweeps across the galaxy collecting the Infinity Stones, and every hero stands in his way."],
+["Ant-Man and the Wasp","2018-07-06",3,21,"atom","Scott and Hope race to rescue her mother from the quantum realm while a phasing thief interferes."],
+["Captain Marvel","2019-03-08",3,2,"comet","In the 1990s, a Kree warrior with no memory of her past learns she began life as a human pilot."],
+["Avengers: Endgame","2019-04-26",3,23,"glass","The surviving heroes attempt one desperate, time-bending plan to undo the loss of half of all life."],
+["Spider-Man: Far From Home","2019-07-02",3,25,"web","On a school trip to Europe, Peter is pulled into a fight with elemental monsters and a new mentor."],
+["Black Widow","2021-07-09",4,16,"target","Natasha Romanoff goes on the run and reunites with her makeshift spy family to settle old debts."],
+["Shang-Chi and the Legend of the Ten Rings","2021-09-03",4,24,"rings","A martial artist living quietly in San Francisco is dragged back into his father's ancient empire."],
+["Eternals","2021-11-05",4,26,"sun","Immortal beings who have secretly watched over Earth for millennia regroup to stop an old enemy."],
+["Spider-Man: No Way Home","2021-12-17",4,27,"mirrors","A spell meant to hide Peter's secret goes wrong and brings villains from other worlds crashing in."],
+["Doctor Strange in the Multiverse of Madness","2022-05-06",4,28,"eye","Strange protects a girl who can hop between universes from a powerful hero turned hunter."],
+["Thor: Love and Thunder","2022-07-08",4,29,"bolt","Thor comes out of retirement to stop a vengeful killer of gods, with an unexpected ally at his side."],
+["Black Panther: Wakanda Forever","2022-11-11",4,30,"wave","Wakanda mourns its king while a hidden undersea nation emerges as a powerful threat."],
+["Ant-Man and the Wasp: Quantumania","2023-02-17",5,31,"atom","The family is sucked into the quantum realm and meets a conqueror who was exiled there."],
+["Guardians of the Galaxy Vol. 3","2023-05-05",5,32,"rocket","The Guardians risk everything to save Rocket and confront the scientist who made him."],
+["The Marvels","2023-11-10",5,33,"comet","Three heroines whose powers get tangled together keep swapping places as they chase a Kree avenger."],
+["Deadpool & Wolverine","2024-07-26",5,34,"blades","The wise-cracking mercenary recruits a reluctant, battered Wolverine to save his own world."],
+["Captain America: Brave New World","2025-02-14",5,35,"wings","Sam Wilson, now Captain America, is caught in a global incident that points to a plot inside the White House."],
+["Thunderbolts*","2025-05-02",5,36,"asterisk","A crew of burned-out antiheroes is set up to die and reluctantly bands together instead."],
+["The Fantastic Four: First Steps","2025-07-25",6,37,"four","In a retro-futuristic world, Marvel's first family defends Earth from a planet-eating giant and his herald."],
+["Spider-Man: Brand New Day","2026-07-31",6,38,"web","With no one remembering who he is, Peter tries to rebuild a life on his own in New York."],
+["Avengers: Doomsday","2026-12-18",6,39,"mask","Heroes from across the multiverse gather to face a masked tyrant who threatens every reality."]
+].map(([t,d,p,s,m,x])=>({t,d,p,s,m,x,y:+d.slice(0,4),saga:p<=3?"Infinity":"Multiverse"}));
+F.sort((a,b)=>a.d<b.d?-1:1);F.forEach((f,i)=>f.r=i+1);
+const UP=[{t:"Avengers: Secret Wars",d:"2027-12-17",p:6,m:"crown",x:"The planned finale of the Multiverse Saga. Announced, not yet released.",y:2027}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const col=p=>`var(--p${p})`;
+const cover=(f,tag,eager)=>f.r?`<span class="cv ps" style="--c:${col(f.p)}"><img src="posters/p${String(f.r).padStart(2,"0")}.jpg" alt="Poster for ${esc(f.t)}" ${eager?"":`loading="lazy"`} decoding="async">${tag?`<em>${tag}</em>`:""}</span>`:`<span class="cv" style="--c:${col(f.p)}" aria-hidden="true"><svg viewBox="0 0 100 100">${M[f.m]||""}</svg><b>${f.y}</b>${tag?`<em>${tag}</em>`:""}</span>`;
+let st={q:"",ph:0,ord:"rel",unw:false},seen=new Set();
+try{const s=JSON.parse(localStorage.getItem("mcuIdx")||"{}");if(s.ord)st.ord=s.ord;if(s.ph!=null)st.ph=s.ph;(s.seen||[]).forEach(r=>seen.add(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("mcuIdx",JSON.stringify({ord:st.ord,ph:st.ph,seen:[...seen]}))}catch(e){}};
+
+$("stats").innerHTML=[[F.length,"films released"],[6,"phases"],[2,"sagas"],[F[0].y+"–"+F[F.length-1].y,"years covered"]]
+ .map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+const FEAT=[...F].reverse();
+$("feat").innerHTML=FEAT.map((f,i)=>`<div class="slide" data-r="${f.r}" role="group" aria-roledescription="slide" aria-label="${esc(f.t)}">${cover(f,"",i<2)}<div class="sl">${i===0?`<span class="tag">Latest release</span>`:""}<strong>${esc(f.t)}</strong><small>${fmt(f.d)} · ${PH[f.p]}</small><small style="opacity:.9">Tap to open</small></div></div>`).join("");
+
+const range=[];for(let y=2008;y<=2026;y++)range.push(y);
+const drawStrip=()=>{$("years").innerHTML=range.map(y=>`<div class="yr">${F.filter(f=>f.y===y).map(f=>`<i role="button" tabindex="0" data-r="${f.r}" class="${seen.has(f.r)?"w":""}" title="${esc(f.t)} (${f.y})" aria-label="${esc(f.t)}, ${f.y}" style="background:${col(f.p)}"></i>`).join("")}</div>`).join("")};
+$("ylab").innerHTML=range.map(y=>`<span>’${String(y).slice(2)}</span>`).join("");
+$("legend").innerHTML=[1,2,3,4,5,6].map(p=>`<span><s style="background:${col(p)}"></s>${PH[p]}</span>`).join("")+`<span style="opacity:.8">White outline = watched</span>`;
+$("chips").innerHTML=[0,1,2,3,4,5,6].map(p=>`<button data-ph="${p}" aria-pressed="false">${p?PH[p]:"All phases"}</button>`).join("");
+
+const card=(f,num)=>`<li class="f${seen.has(f.r)?" seen":""}" id="f${f.r}" data-r="${f.r}" tabindex="0" style="--c:${col(f.p)}" aria-label="${esc(f.t)}, open details">${cover(f,"#"+num)}<span class="body"><span class="t">${esc(f.t)}</span><span class="d"><em>${fmt(f.d)}</em> · ${PH[f.p]}</span><span class="s">${esc(f.x)}</span><button class="wb" data-w="${f.r}" aria-pressed="${seen.has(f.r)}">${seen.has(f.r)?"Watched":"Mark as watched"}</button></span></li>`;
+const match=f=>(!st.ph||f.p===st.ph)&&(!st.unw||!seen.has(f.r))&&(!st.q||(f.t+" "+f.x+" "+f.y).toLowerCase().includes(st.q));
+let shown=[];
+
+function draw(){
+ const rows=F.filter(match);
+ document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ph===st.ph));
+ $("o-rel").setAttribute("aria-pressed",st.ord==="rel");$("o-story").setAttribute("aria-pressed",st.ord==="story");$("unw").setAttribute("aria-pressed",st.unw);
+ $("pt").textContent=`You've watched ${seen.size} of ${F.length} · showing ${rows.length}`;
+ $("pb").style.width=(seen.size/F.length*100)+"%";
+ let h="";
+ if(!rows.length)h=`<p class="empty">${st.unw&&seen.size===F.length?"You've watched every film so far. Nice work.":"No films match that. Try a different word, or pick “All phases”."}</p>`;
+ else if(st.ord==="rel"){
+  shown=rows;
+  for(const k of ["Infinity","Multiverse"]){
+   const sg=SAGA[k],inS=rows.filter(f=>f.saga===k);if(!inS.length)continue;
+   h+=`<section class="saga"><h2>${sg.name}</h2><p>${sg.note}</p>`;
+   for(const p of sg.ph){const inP=inS.filter(f=>f.p===p);if(!inP.length)continue;
+    const all=F.filter(f=>f.p===p),done=all.filter(f=>seen.has(f.r)).length;
+    h+=`<div class="phase"><h3><s style="background:${col(p)}"></s>${PH[p]} <small>${all[0].y}–${all[all.length-1].y} · ${all.length} films · ${done} watched</small></h3><ol>${inP.map(f=>card(f,f.r)).join("")}</ol></div>`}
+   h+=`</section>`}
+ }else{
+  shown=[...rows].sort((a,b)=>a.s-b.s);
+  h=`<section class="saga"><h2>Story order</h2><p>The order events happen inside the films, roughly. Numbers count along the timeline.</p><ol style="margin-top:18px">${shown.map(f=>card(f,f.s)).join("")}</ol></section>`;
+ }
+ $("list").innerHTML=h;drawStrip();
+}
+$("upcoming").innerHTML=UP.map(f=>`<li class="f" style="--c:${col(f.p)}">${cover(f,"Planned")}<span class="body"><span class="t">${esc(f.t)}</span><span class="d"><em>Planned ${fmt(f.d)}</em> · ${PH[f.p]}</span><span class="s">${esc(f.x)}</span></span></li>`).join("");
+
+// detail dialog
+const dlg=$("dlg");let cur=null;
+function open(r){
+ const f=F.find(x=>x.r===+r);if(!f)return;cur=f;
+ const list=shown.length&&shown.includes(f)?shown:F,i=list.indexOf(f);
+ const prev=list[i-1],next=list[i+1];
+ $("dbody").innerHTML=`<button class="x" id="dx">Close</button><div class="dg">${cover(f,PH[f.p])}<div class="dx"><h2 id="dt">${esc(f.t)}</h2><p style="margin:0;font-size:17px">${esc(f.x)}</p>
+ <dl><dt>Released</dt><dd>${fmt(f.d)}</dd><dt>Saga</dt><dd>${SAGA[f.saga].name}</dd><dt>Phase</dt><dd>${PH[f.p]}</dd><dt>Release order</dt><dd>#${f.r} of ${F.length}</dd><dt>Story order</dt><dd>#${f.s} of ${F.length}</dd></dl>
+ <div class="dnav"><button class="go" id="dw" aria-pressed="${seen.has(f.r)}">${seen.has(f.r)?"Watched – undo":"Mark as watched"}</button>
+ <button id="dp" ${prev?"":"disabled"} aria-label="Previous film">← ${prev?esc(prev.t.length>18?prev.t.slice(0,16)+"…":prev.t):"Start"}</button>
+ <button id="dn" ${next?"":"disabled"} aria-label="Next film">${next?esc(next.t.length>18?next.t.slice(0,16)+"…":next.t):"End"} →</button></div></div></div>`;
+ $("dx").onclick=()=>dlg.close();
+ $("dw").onclick=()=>{toggle(f.r);open(f.r)};
+ if(prev)$("dp").onclick=()=>open(prev.r);
+ if(next)$("dn").onclick=()=>open(next.r);
+ if(!dlg.open)dlg.showModal();
+}
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("dn")?.click();if(e.key==="ArrowLeft")$("dp")?.click()});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{if(cur){const el=$("f"+cur.r);el&&el.focus({preventScroll:false})}});
+
+function toggle(r){r=+r;seen.has(r)?seen.delete(r):seen.add(r);save();draw()}
+
+$("q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();draw()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.ph=+b.dataset.ph;save();draw()});
+$("o-rel").addEventListener("click",()=>{st.ord="rel";save();draw()});
+$("o-story").addEventListener("click",()=>{st.ord="story";save();draw()});
+$("unw").addEventListener("click",()=>{st.unw=!st.unw;draw()});
+$("pick").addEventListener("click",()=>{const pool=F.filter(f=>!seen.has(f.r));const src=pool.length?pool:F;open(src[Math.floor(Math.random()*src.length)].r)});
+$("list").addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w){e.stopPropagation();toggle(w.dataset.w);return}const c=e.target.closest(".f");if(c)open(c.dataset.r)});
+$("list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("f")){e.preventDefault();open(e.target.dataset.r)}});
+const hit=e=>{const i=e.target.closest("[data-r]");if(i)open(i.dataset.r)};
+$("years").addEventListener("click",hit);$("years").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(e)}});
+// featured carousel: starts on the newest film, advances every 6s
+const tr=$("feat"),N=FEAT.length,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ci=0,paused=reduce,hold=false,timer=null;
+const tick=()=>{const b=$("ctb");b.classList.remove("run");void b.offsetWidth;if(!paused&&!hold)b.classList.add("run")};
+const label=()=>{$("cnum").textContent=`${ci+1} / ${N} · ${FEAT[ci].t}`;$("cpa").textContent=paused?"Play":"Pause";$("cpa").setAttribute("aria-pressed",paused)};
+const go=i=>{ci=(i+N)%N;tr.scrollTo({left:ci*tr.clientWidth,behavior:reduce?"auto":"smooth"});label();restart()};
+const restart=()=>{clearInterval(timer);tick();if(!paused)timer=setInterval(()=>{if(!hold&&!dlg.open)go(ci+1)},6000)};
+tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==ci){ci=i;label();restart()}},{passive:true});
+tr.addEventListener("click",e=>{const s=e.target.closest(".slide");if(s)open(s.dataset.r)});
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(ci+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(ci-1)}if(e.key==="Enter")open(FEAT[ci].r)});
+$("cp").onclick=()=>go(ci-1);$("cn").onclick=()=>go(ci+1);
+$("cpa").onclick=()=>{paused=!paused;label();restart()};
+const car=tr.parentElement;
+car.addEventListener("pointerenter",()=>{hold=true;tick()});car.addEventListener("pointerleave",()=>{hold=false;restart()});
+car.addEventListener("focusin",()=>{hold=true;tick()});car.addEventListener("focusout",()=>{hold=false;restart()});
+addEventListener("resize",()=>tr.scrollTo({left:ci*tr.clientWidth}));
+label();restart();
+
+// intro: posters fly in from all sides and assemble into one wall, then the title lands
+const intro=$("intro"),ig=$("ig");let itimers=[],ilive=false;
+const iclear=()=>{itimers.forEach(clearTimeout);itimers=[]};
+const later=(fn,ms)=>itimers.push(setTimeout(fn,ms));
+function iend(){if(!ilive)return;ilive=false;iclear();intro.classList.add("out");document.documentElement.style.overflow="";
+ try{sessionStorage.setItem("mcuIntro","1")}catch(e){}
+ later(()=>{intro.hidden=true},reduce?0:720)}
+function iplay(){
+ iclear();ilive=true;intro.hidden=false;intro.className="";document.documentElement.style.overflow="hidden";
+ ig.innerHTML=F.map((f,i)=>{const a=Math.random()*Math.PI*2,dist=90+Math.random()*60;
+  return `<img src="posters/p${String(f.r).padStart(2,"0")}.jpg" alt="" style="--x:${(Math.cos(a)*dist).toFixed(1)}vw;--y:${(Math.sin(a)*dist).toFixed(1)}vh;--r:${((Math.random()-.5)*120).toFixed(0)}deg;--d:${i*40}ms">`}).join("");
+ const imgs=[...ig.querySelectorAll("img")];let n=0,started=false;
+ const go=()=>{if(started||!ilive)return;started=true;$("il").textContent="Heroes assembling…";
+  void ig.offsetWidth;intro.classList.add("go");
+  later(()=>intro.classList.add("title"),F.length*40+950);
+  later(iend,F.length*40+2700)};
+ const tickL=()=>{n++;$("il").textContent=`Gathering heroes… ${n} / ${F.length}`;if(n>=F.length)go()};
+ imgs.forEach(im=>im.complete?tickL():(im.onload=im.onerror=tickL));
+ later(go,2500);
+}
+$("iskip").onclick=iend;
+intro.addEventListener("click",e=>{if(e.target!==$("iskip"))iend()});
+addEventListener("keydown",e=>{if(ilive&&e.key==="Escape")iend()});
+$("replay").onclick=()=>{window.scrollTo(0,0);iplay()};
+let seenIntro=false;try{seenIntro=sessionStorage.getItem("mcuIntro")==="1"}catch(e){}
+if(reduce||seenIntro){intro.hidden=true}else iplay();
+addEventListener("claude:export",e=>e.detail.setRows("#list",F.map(f=>({"#":f.r,"Title":f.t,"Release date":f.d,"Phase":PH[f.p],"Saga":SAGA[f.saga].name,"Story order":f.s,"Watched":seen.has(f.r)?"Yes":"No","Description":f.x}))));
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
